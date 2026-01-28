@@ -5,60 +5,75 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PixlVibeDB - Explorar Quito</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <style>
-        :root { --main-purple: #6f42c1; }
-        body { background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .navbar { background: linear-gradient(45deg, #212529, #343a40); border-bottom: 3px solid var(--main-purple); }
-        .vibe-card { border: none; border-radius: 20px; overflow: hidden; transition: all 0.3s ease; }
-        .vibe-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-        .vibe-img { height: 200px; object-fit: cover; width: 100%; border-bottom: 2px solid #eee; }
-        .badge-category { position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); color: white; padding: 5px 12px; border-radius: 20px; z-index: 10; }
-        .btn-map { border-radius: 10px; font-weight: 600; }
-        .delete-section { background: #fff5f5; border-top: 1px solid #ffe3e3; min-height: 50px; display: flex; align-items: center; justify-content: center; }
-        .mode-badge { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
-        .alert-guest { border-radius: 15px; border: none; background-color: #e7f1ff; color: #084298; }
-    </style>
+    <link rel="stylesheet" href="/css/main.css">
+
+  
+
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
-    <div class="container">
-        <a class="navbar-brand d-flex align-items-center fw-bold" href="/">
-            <i class="bi bi-camera-fill me-2" style="color: #a29bfe;"></i>
-            <span>PixlVibeDB</span>
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+  <div class="container d-flex justify-content-between align-items-center">
+
+    <!-- LOGO -->
+    <a class="navbar-brand d-flex align-items-center fw-bold" href="/">
+      <i class="bi bi-camera-fill me-2 brand-icon"></i>
+      <span class="brand-text">PixlVibeDB</span>
+    </a>
+
+    <!-- BOTONES -->
+    <div class="d-flex align-items-center gap-2">
+
+    <% if (user) { %>
+        <span class="nav-user d-none d-md-block text-strong">
+          Hola, <%= user.username %>
+        </span>
+
+        <a href="/nuevo" class="nav-pill primary">
+          <i class="bi bi-plus-lg"></i>
+          <span class="d-none d-md-inline">Nuevo</span>
         </a>
-        
-        <div class="d-flex align-items-center gap-2">
-            <a href="/descargar-reporte" class="btn btn-outline-info btn-sm fw-bold">
-                <i class="bi bi-graph-up"></i> Datos
-            </a>
 
-            <a href="/Manual_Final.pdf" target="_blank" class="btn btn-info btn-sm fw-bold">
-                <i class="bi bi-file-earmark-pdf-fill"></i> Manual (F1)
-            </a>
+        <a href="/logout" class="nav-pill danger">
+          <i class="bi bi-box-arrow-right"></i>
+          <span class="d-none d-md-inline">Salir</span>
+        </a>
+    <% } else { %>
+        <a href="/" class="nav-pill primary">
+          Login
+        </a>
+    <% } %>
 
-            <a href="/explorar" class="text-white text-decoration-none small d-none d-sm-block ms-2">Explorar</a>
-            
-            <% if (user) { %>
-                <span class="text-white-50 small d-none d-md-block ms-2">Hola, <%= user.username %></span>
-                <a href="/nuevo" class="btn btn-light btn-sm fw-bold shadow-sm ms-2">
-                    <i class="bi bi-plus-lg"></i> Nuevo Vibe
-                </a>
-                <a href="/logout" class="btn btn-outline-danger btn-sm fw-bold ms-1">
-                    <i class="bi bi-box-arrow-right"></i>
-                </a>
-            <% } else { %>
-                <a href="/" class="btn btn-outline-light btn-sm fw-bold ms-2">Login</a>
-            <% } %>
-        </div>
+      <a href="/explorar" class="nav-pill d-none d-sm-flex text-strong">
+        Explorar
+      </a>
+
+      <a href="/descargar-reporte" class="nav-pill text-strong">
+        <i class="bi bi-graph-up"></i>
+        <span class="d-none d-md-inline">Datos</span>
+      </a>
+
+      <a href="/Manual_Final.pdf" target="_blank" class="nav-pill text-strong">
+        <i class="bi bi-file-earmark-pdf-fill"></i>
+        <span class="d-none d-md-inline">Manual</span>
+      </a>
+
+      
+
+      <button id="themeToggle" class="nav-pill icon">
+        🌙
+      </button>
     </div>
+
+  </div>
 </nav>
+
+
 
 <div class="container mt-5">
     <header class="text-center mb-4">
         <h1 class="display-4 fw-bold">Descubre Quito</h1>
-        <p class="text-muted">Explora los rincones más vibrantes compartidos por la comunidad</p>
+        <p class="text--muted">Explora los rincones más vibrantes compartidos por la comunidad</p>
     </header>
 
     <% if (!user) { %>
@@ -68,11 +83,11 @@
         </div>
     <% } %>
     
-    <div class="row">
+    <div class="row g-4">
         <% if (vibes.length === 0) { %>
             <div class="col-12 text-center py-5">
-                <i class="bi bi-image-alt display-1 text-muted"></i>
-                <p class="mt-3 text-muted">No hay vibes aún. ¡Sé el primero!</p>
+                <i class="bi bi-image-alt display-1 text--muted"></i>
+                <p class="mt-3 text--muted">No hay vibes aún. ¡Sé el primero!</p>
             </div>
         <% } %>
 
@@ -87,12 +102,13 @@
                     <div class="card-body d-flex flex-column">
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <h5 class="card-title fw-bold mb-0 text-truncate"><%= vibe.vibe_name %></h5>
-                            <span class="text-primary small fw-bold">
-                                <i class="bi bi-heart-fill"></i> <%= (vibe.stats && vibe.stats.likes) ? vibe.stats.likes : 0 %>
+                            <span class="like small fw-bold">
+                                <i class="bi bi-heart-fill"></i> <%= (vibe.stats?.likes || 0) %>
                             </span>
+
                         </div>
                         
-                        <p class="card-text text-muted small mb-4">
+                        <p class="card-text text--muted small mb-4">
                             <i class="bi bi-person-circle"></i> <%= (vibe.user_id && vibe.user_id.username) ? vibe.user_id.username : 'EXPLORADOR' %> <br>
                             <i class="bi bi-geo-alt-fill"></i> <%= vibe.location.coordinates[1].toFixed(4) %>, <%= vibe.location.coordinates[0].toFixed(4) %>
                         </p>
@@ -116,10 +132,10 @@
                                     </button>
                                 </form>
                             <% } else { %>
-                                <span class="text-muted small"><i class="bi bi-lock-fill"></i> Solo lectura</span>
+                                <span class="text--muted small"><i class="bi bi-lock-fill"></i> Solo lectura</span>
                             <% } %>
                         <% } else { %>
-                            <span class="text-muted mode-badge fw-bold"><i class="bi bi-eye-fill"></i> Modo Visitante</span>
+                            <span class="text--muted mode-badge fw-bold"><i class="bi bi-eye-fill"></i> Modo Visitante</span>
                         <% } %>
                     </div>
                 </div>
@@ -128,7 +144,7 @@
     </div>
 </div>
 
-<footer class="text-center py-5 text-muted border-top mt-5">
+<footer class="text-center py-5 text--muted border-top mt-5">
     <small>PixlVibeDB Quito © 2026 | Desarrollado en macOS</small>
 </footer>
 
@@ -143,7 +159,47 @@
             window.location.href = '/Manual_Final.pdf';
         }
     });
+    document.querySelectorAll('.like').forEach(like => {
+        like.addEventListener('click', () => {
+            like.classList.toggle('active');
+        });
+    });
 </script>
+<canvas id="particles"></canvas>
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = Array.from({ length: 40 }, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 2 + 1,
+  d: Math.random() * 0.5 + 0.2
+}));
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(124,58,237,0.15)";
+    ctx.fill();
+    p.y -= p.d;
+    if (p.y < 0) p.y = canvas.height;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+<script>
+const toggle = document.getElementById("themeToggle");
+toggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+});
+</script>
+
 
 </body>
 </html>
