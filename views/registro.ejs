@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - PixlVibeDB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px 0;
+        }
+        .register-card {
+            background: white;
+            border-radius: 20px;
+            border: none;
+            overflow: hidden;
+        }
+        .btn-register {
+            background: #6f42c1;
+            color: white;
+            border: none;
+            font-weight: bold;
+        }
+        .btn-register:hover { background: #5a32a3; color: white; }
+        .form-label { margin-bottom: 0.2rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card register-card shadow-lg p-4">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-dark">Únete a PixlVibe</h2>
+                    <p class="text-muted small">Completa tus datos para empezar a mapear Quito</p>
+                </div>
+
+                <form action="/registro" method="POST">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-uppercase">Nombre de Usuario</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="bi bi-person"></i></span>
+                            <input type="text" name="username" class="form-control bg-light border-0" 
+                                   placeholder="EJ: QUITO_EXPLORER" 
+                                   oninput="this.value = this.value.toUpperCase()" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-uppercase">Número de Cédula</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="bi bi-card-id"></i></span>
+                            <input type="text" name="cedula" class="form-control bg-light border-0" 
+                                   maxlength="10" 
+                                   onkeypress="return event.charCode >= 48 && event.charCode <= 57" 
+                                   placeholder="17XXXXXXXX" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-uppercase">Teléfono Celular</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="bi bi-phone"></i></span>
+                            <input type="text" name="telefono" class="form-control bg-light border-0" 
+                                   maxlength="10" 
+                                   onkeypress="return event.charCode >= 48 && event.charCode <= 57" 
+                                   placeholder="0999999999" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-uppercase">Correo Electrónico</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="bi bi-envelope"></i></span>
+                            <input type="email" name="email" class="form-control bg-light border-0" 
+                                   placeholder="tu@correo.com" 
+                                   oninput="this.value = this.value.toLowerCase()" 
+                                   pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase">Contraseña</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="bi bi-lock"></i></span>
+                            <input type="password" name="password" class="form-control bg-light border-0" 
+                                   placeholder="••••••••" minlength="6" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-register w-100 py-2 shadow-sm mb-3">
+                        Crear Cuenta <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+
+                    <div class="text-center">
+                        <span class="small text-muted">¿Ya tienes cuenta? <a href="/" class="text-decoration-none fw-bold" style="color: #6f42c1;">Inicia Sesión</a></span>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="/explorar" class="text-white-50 text-decoration-none small">
+                    <i class="bi bi-chevron-left"></i> Volver a Explorar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

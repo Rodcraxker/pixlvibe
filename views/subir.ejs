@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Vibe - PixlVibeDB</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', sans-serif; }
+        .card-upload { border-radius: 20px; border: none; margin-bottom: 50px; }
+        .btn-upload { background: #6f42c1; color: white; border-radius: 10px; font-weight: bold; border: none; }
+        .btn-upload:hover { background: #5a32a3; color: white; }
+        #map { height: 300px; border-radius: 15px; margin-bottom: 15px; border: 1px solid #ddd; }
+        .navbar { background: #1a1a1a; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark mb-4 shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">
+            <i class="bi bi-camera-fill me-2"></i>PixlVibeDB
+        </a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">📸 Crear Nuevo Vibe</h2>
+                <p class="text-muted">Selecciona un punto en el mapa y sube tu foto</p>
+            </div>
+
+            <div class="card card-upload shadow p-4">
+                <form action="/vibe" method="POST" enctype="multipart/form-data">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre del lugar</label>
+                        <input type="text" name="nombre" class="form-control" placeholder="Ej: Atardecer en Guápulo" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Categoría</label>
+                        <select name="categoria" class="form-select">
+                            <option value="Nature">🌿 Naturaleza</option>
+                            <option value="Urban">🏢 Urbano</option>
+                            <option value="Food">☕ Comida / Café</option>
+                            <option value="Historical">🏛️ Histórico</option>
+                        </select>
+                    </div>
+
+                    <label class="form-label fw-bold">Ubicación (Haz clic en el mapa)</label>
+                    <div id="map"></div>
+
+                    <div class="row mb-3">
+                        <div class="col">
+                            <input type="number" step="any" name="lat" id="lat" placeholder="Latitud" class="form-control" readonly required>
+                        </div>
+                        <div class="col">
+                            <input type="number" step="any" name="lng" id="lng" placeholder="Longitud" class="form-control" readonly required>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-primary">Opción 1: Subir desde Mac</label>
+                        <input type="file" name="foto" class="form-control" accept="image/*">
+                    </div>
+
+                    <div class="text-center my-2 text-muted small">—— O ——</div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-success">Opción 2: URL de Internet</label>
+                        <input type="url" name="url_externa" class="form-control" placeholder="https://ejemplo.com/foto.jpg">
+                    </div>
+
+                    <button type="submit" class="btn btn-upload w-100 py-3 shadow-sm">
+                        <i class="bi bi-cloud-arrow-up-fill me-2"></i>Publicar Vibe
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Inicializar mapa centrado en Quito
+    const map = L.map('map').setView([-0.1807, -78.4678], 13);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    let marker;
+
+    // Función al hacer clic en el mapa
+    map.on('click', function(e) {
+        const lat = e.latlng.lat;
+        const lng = e.latlng.lng;
+
+        if (marker) {
+            marker.setLatLng(e.latlng);
+        } else {
+            marker = L.marker(e.latlng).addTo(map);
+        }
+
+        // Llenar los campos de texto automáticamente
+        document.getElementById('lat').value = lat.toFixed(6);
+        document.getElementById('lng').value = lng.toFixed(6);
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
